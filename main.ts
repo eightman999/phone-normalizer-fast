@@ -3,6 +3,7 @@
 // tail is dropped first, noise is stripped, one international prefix is
 // taken, the calling code is matched against the table, one trunk zero
 // is dropped where the table gives one, and the national length is checked.
+// Italy (+39) is the exception: its national number keeps a leading zero.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "fs";
 const T: Record<string, [number, number[]]> = {
   "1": [0, [10]], "20": [1, [8, 9, 10]], "27": [1, [9]], "30": [0, [10]],
